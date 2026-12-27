@@ -1,8 +1,44 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["ActiveSection"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section aria-labelledby="dashboard-title">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Visão geral</p>
+            <h1 id="dashboard-title">Dashboard</h1>
+            <p>Acompanhe os principais indicadores do KingEstoque.</p>
+        </div>
+    </div>
+
+    <p class="example-notice">Dados fictícios: os valores abaixo são apenas ilustrativos.</p>
+
+    <div class="dashboard-grid">
+        <article class="dashboard-card">
+            <h2>Total de produtos cadastrados</h2>
+            <p class="card-value">120</p>
+            <p class="card-caption">Exemplo fictício</p>
+        </article>
+        <article class="dashboard-card">
+            <h2>Total de clientes cadastrados</h2>
+            <p class="card-value">85</p>
+            <p class="card-caption">Exemplo fictício</p>
+        </article>
+        <article class="dashboard-card">
+            <h2>Valor total do estoque</h2>
+            <p class="card-value">R$ 25.000,00</p>
+            <p class="card-caption">Exemplo fictício</p>
+        </article>
+        <article class="dashboard-card">
+            <h2>Produtos com estoque baixo</h2>
+            <p class="card-value">8</p>
+            <p class="card-caption">Exemplo fictício</p>
+        </article>
+    </div>
+
+    <section class="future-content" aria-labelledby="future-content-title">
+        <h2 id="future-content-title">Mais informações em breve</h2>
+        <p>Este espaço está preparado para receber indicadores dos próximos módulos.</p>
+    </section>
+</section>

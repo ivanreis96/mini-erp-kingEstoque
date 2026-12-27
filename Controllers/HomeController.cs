@@ -11,6 +11,28 @@ public class HomeController : Controller
         return View();
     }
 
+    public IActionResult ComingSoon(string? id)
+    {
+        var section = id?.ToLowerInvariant() switch
+        {
+            "produtos" => "Produtos",
+            "clientes" => "Clientes",
+            "estoque" => "Estoque",
+            "vendas" => "Vendas",
+            "relatorios" => "Relatórios",
+            _ => null
+        };
+
+        if (section is null)
+        {
+            return NotFound();
+        }
+
+        ViewData["Title"] = section;
+        ViewData["ActiveSection"] = section;
+        return View();
+    }
+
     public IActionResult Privacy()
     {
         return View();
