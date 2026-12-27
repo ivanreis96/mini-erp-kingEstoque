@@ -3,7 +3,7 @@
 
 ## Status
 
-Rascunho
+Aprovado
 
 ## 1. Objetivo
 

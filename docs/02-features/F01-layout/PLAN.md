@@ -101,5 +101,8 @@ Nenhum arquivo de código será alterado antes da aprovação deste plano.
 - [ ] Rejeitado
 
 Comentários/alterações solicitadas:
-    Aprovado, porém gostaria que na ausência dos ícones fossem adicionados o espaçamento esperado de cada icone ou logo, porém que se coloque uma div com bordas destacadas em uma cor que você julgue adequada, como por exemplo um circulo branco criado com css no lugar de cada ícone do menu, demarcando o espaçamento designado a cada icone, para que depois possa apenas ser adicionado imagens ou o uso de uma biblioteca de icones no local
+    Aprovado, só destacaria três cuidados:
+    - Ícones: cada item do menu deve ter uma área reservada de dimensões consistentes, por exemplo, um círculo de 32 × 32 px, com borda e fundo contrastante. O texto deve começar sempre na mesma posição.
+    - Substituição futura: essa área deve ser um elemento independente do texto, para que posteriormente possamos inserir SVG, imagem ou componente de uma biblioteca sem reconstruir o menu.
+    - Development Status: o Copilot deve criar ou preencher docs/DEVELOPMENT-STATUS.md, conforme você autorizou, registrando a F01 como em andamento e, depois, concluída somente quando os critérios forem validados.Vamos prosseguir sem o roadmap mesmo, porém o development status foi criado e você pode iniciar o preenchimento
 _
