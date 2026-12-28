@@ -1,13 +1,13 @@
 @{
     var activeSection = ViewData["ActiveSection"] as string;
-    var navigation = new (string Label, string Action, string? Id)[]
+    var navigation = new (string Label, string Controller, string Action, string? Id)[]
     {
-        ("Dashboard", "Index", null),
-        ("Produtos", "ComingSoon", "produtos"),
-        ("Clientes", "ComingSoon", "clientes"),
-        ("Estoque", "ComingSoon", "estoque"),
-        ("Vendas", "ComingSoon", "vendas"),
-        ("Relatórios", "ComingSoon", "relatorios")
+        ("Dashboard", "Home", "Index", null),
+        ("Produtos", "Products", "Index", null),
+        ("Clientes", "Home", "ComingSoon", "clientes"),
+        ("Estoque", "Home", "ComingSoon", "estoque"),
+        ("Vendas", "Home", "ComingSoon", "vendas"),
+        ("Relatórios", "Home", "ComingSoon", "relatorios")
     };
 }
 <!DOCTYPE html>
@@ -33,7 +33,7 @@
                         var isActive = activeSection == item.Label;
                         <li>
                             <a class="sidebar-link @(isActive ? "is-active" : "")"
-                               asp-controller="Home" asp-action="@item.Action" asp-route-id="@item.Id"
+                               asp-controller="@item.Controller" asp-action="@item.Action" asp-route-id="@item.Id"
                                aria-current="@(isActive ? "page" : null)">
                                 <span class="nav-icon" aria-hidden="true"></span>
                                 <span>@item.Label</span>

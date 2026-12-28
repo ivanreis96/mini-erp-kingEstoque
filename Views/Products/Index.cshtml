@@ -1,0 +1,60 @@
+@model IEnumerable<KingEstoque.Models.Product>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success" role="status">@successMessage</div>
+}
+
+<div class="page-heading product-page-heading">
+    <div>
+        <p class="eyebrow">Cadastro</p>
+        <h1>Produtos</h1>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Novo produto</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="future-content">
+        <h2>Nenhum produto ativo cadastrado</h2>
+        <p>Cadastre um novo produto para iniciar o controle de produtos.</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive product-table-wrapper">
+        <table class="table align-middle product-table">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Preço</th>
+                    <th>Estoque</th>
+                    <th>Situação</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var product in Model)
+                {
+                    <tr>
+                        <td>@product.Name</td>
+                        <td>@product.Price.ToString("C")</td>
+                        <td>@product.StockQuantity</td>
+                        <td>
+                            <span class="badge @(product.IsActive ? "text-bg-success" : "text-bg-secondary")">
+                                @(product.IsActive ? "Ativo" : "Inativo")
+                            </span>
+                        </td>
+                        <td>
+                            <div class="product-actions">
+                                <a asp-action="Details" asp-route-id="@product.Id">Detalhes</a>
+                                <a asp-action="Edit" asp-route-id="@product.Id">Editar</a>
+                                <a asp-action="Delete" asp-route-id="@product.Id">Excluir</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

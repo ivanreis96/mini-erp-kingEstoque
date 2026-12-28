@@ -15,7 +15,6 @@ public class HomeController : Controller
     {
         var section = id?.ToLowerInvariant() switch
         {
-            "produtos" => "Produtos",
             "clientes" => "Clientes",
             "estoque" => "Estoque",
             "vendas" => "Vendas",
