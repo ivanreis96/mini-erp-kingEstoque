@@ -22,7 +22,6 @@ public class Product
         ConvertValueInInvariantCulture = true,
         ErrorMessage = "O preço deve ser maior que zero.")]
     [Display(Name = "Preço")]
-    [DisplayFormat(DataFormatString = "{0:C}", ApplyFormatInEditMode = true)]
     public decimal Price { get; set; }
 
     [Required(ErrorMessage = "A quantidade em estoque é obrigatória.")]

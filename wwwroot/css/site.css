@@ -304,6 +304,14 @@ body {
   margin-top: 20px;
 }
 
+.input-group-text {
+  min-width: 52px;
+  justify-content: center;
+  color: #24517e;
+  background: #edf3f8;
+  font-weight: 700;
+}
+
 :focus-visible {
   outline: 3px solid #e28a20;
   outline-offset: 3px;
