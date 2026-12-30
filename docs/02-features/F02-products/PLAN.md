@@ -118,3 +118,44 @@ Decisões/comentários:
 
 - Revisão incorporada: entidade completa, descrição persistida e editável, `IsActive = true` por padrão, inativos fora da listagem padrão e uso condicionado ao LocalDB.
 - Aprovação final desta revisão necessária antes da implementação.
+
+## Aditivo — Máscara de entrada do preço
+
+**Status:** Implementado; validação integrada de model binding e persistência pendente.
+
+### Objetivo e comportamento
+
+Adicionar aos campos de preço das Views de cadastro e edição uma máscara monetária progressiva. O campo deverá começar em `0,00`; cada dígito digitado será tratado como um algarismo do valor em centavos (`1` → `0,01`, `12` → `0,12`, `123` → `1,23`). A apresentação utilizará vírgula decimal e não incluirá separador de milhar, para manter o valor compatível com a validação existente e com o model binding.
+
+Ao submeter o formulário, o texto exibido deverá continuar sendo um número decimal compreensível pela cultura `pt-BR` configurada na aplicação. O model binder do ASP.NET Core converterá o valor para `decimal`, e o EF Core continuará persistindo-o na coluna `decimal(18,2)` existente. Não há mudança de entidade, migration ou formato de armazenamento prevista.
+
+A máscara será uma melhoria progressiva em JavaScript puro. Cadastro e edição deverão inicializar corretamente tanto o valor zero quanto um preço já persistido. A entrada resultante deverá continuar compatível com as validações client-side e server-side; em erros de validação, o valor reapresentado deverá continuar legível e correto.
+
+### Arquivos e etapas previstos
+
+1. Adicionar a inicialização e formatação da máscara em `wwwroot/js/site.js`, sem afetar as interações atuais do menu.
+2. Marcar os campos `Price` de `Views/Products/Create.cshtml` e `Views/Products/Edit.cshtml` para habilitar a máscara, mantendo-os utilizáveis sem JavaScript.
+3. Ajustar `Views/Shared/_ValidationScriptsPartial.cshtml` somente se necessário para que a validação client-side aceite a vírgula e exatamente até duas casas decimais produzidas pela máscara.
+4. Confirmar que o middleware de localização `pt-BR` já presente em `Program.cs` continua definindo a cultura usada pelo model binding; preservar alterações locais existentes nesse arquivo.
+5. Atualizar este aditivo e `LEARNING.md` após implementar e validar os critérios; não alterar o schema nem criar migration.
+
+### Validação prevista
+
+- Executar `dotnet build`.
+- Testar cadastro e edição com entrada de `1`, `12`, `123` e uma sequência maior, confirmando os valores exibidos (`0,01`, `0,12`, `1,23` e o correspondente valor com duas casas).
+- Confirmar submissão e model binding para centavos, reais e valores com mais de um algarismo inteiro; conferir que o valor persistido mantém exatamente duas casas.
+- Reabrir a edição e confirmar que valores existentes aparecem corretamente mascarados.
+- Provocar erro de validação e confirmar que o valor é preservado sem conversão duplicada.
+- Confirmar que preço zero continua rejeitado e que não há regressão na validação client-side.
+- Verificar que, com JavaScript indisponível, o formulário continua permitindo enviar um preço decimal válido usando vírgula.
+
+### Aprovação deste aditivo
+
+- [x] Aprovado
+- [ ] Aprovado com alterações
+- [ ] Rejeitado
+
+Decisões/comentários:
+
+- Aprovado explicitamente pelo usuário antes da implementação.
+- A máscara, a validação client-side e o build foram verificados. A validação ponta a ponta do POST/EF Core/SQL Server permanece pendente, sem alteração ou inserção de dados no banco durante esta sessão.

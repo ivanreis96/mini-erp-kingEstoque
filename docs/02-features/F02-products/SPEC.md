@@ -69,6 +69,9 @@ Os tipos e as configurações definitivas deverão seguir as convenções do pro
 - O preço deverá ser maior que zero.
 - Valores inválidos deverão ser rejeitados pelo servidor.
 - A interface deverá apresentar uma mensagem de validação adequada.
+- Os campos de preço no cadastro e na edição deverão exibir a entrada em reais com vírgula decimal e duas casas, iniciando em `0,00`.
+- A entrada será progressiva: os dígitos digitados da direita para a esquerda preenchem centavos primeiro (por exemplo, `1` resulta em `0,01`, `12` em `0,12` e `123` em `1,23`).
+- Ao enviar o formulário, o valor deverá ser vinculado como `decimal`, preservando as duas casas decimais; a máscara visual não deverá alterar o valor numérico persistido.
 
 ### 4.4 Estoque
 
@@ -244,6 +247,8 @@ A funcionalidade será considerada concluída quando:
 - [ ] A aplicação permitir excluir um produto mediante confirmação.
 - [ ] O nome do produto for validado como obrigatório.
 - [ ] O preço não aceitar valores iguais ou menores que zero.
+- [ ] Cadastro e edição exibirem a máscara `0,00` e deslocarem os dígitos digitados para as casas decimais conforme a regra de entrada progressiva.
+- [ ] O valor mascarado ser convertido e persistido como decimal com duas casas, incluindo após erro de validação e reexibição do formulário.
 - [ ] O estoque não aceitar valores negativos.
 - [ ] Produtos inativos não aparecerem na listagem padrão.
 - [ ] Os dados persistirem no SQL Server.
@@ -292,6 +297,7 @@ Ao concluir esta funcionalidade, o usuário deverá compreender:
 - Como Entity Framework Core realiza operações CRUD.
 - Como o DbContext representa a sessão de trabalho com o banco.
 - Como migrations evoluem a estrutura do banco.
+- Como uma máscara de entrada no navegador mantém a apresentação monetária separada do valor decimal vinculado no servidor.
 - Como a aplicação consulta, cria, atualiza e exclui registros.
 - Como tratar erros e apresentar mensagens ao usuário.
 - Como separar responsabilidades sem criar abstrações desnecessárias.

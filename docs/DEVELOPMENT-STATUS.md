@@ -49,3 +49,13 @@ Plano aprovado e critérios da SPEC validados.
 
 Não foram adicionadas bibliotecas frontend, camadas arquiteturais ou projetos
 de testes automatizados.
+
+### Aditivo — Entrada progressiva de preço
+
+**Status:** Implementado; validação integrada de model binding e persistência pendente.
+
+- Cadastro e edição exibem preço com vírgula e duas casas, digitando os algarismos progressivamente como centavos.
+- Teste do JavaScript real confirmou a sequência `1` → `0,01`, `12` → `0,12`, `123` → `1,23`, além da formatação de um preço existente.
+- Validação client-side confirmou a leitura de vírgula decimal, aceitação do limite mínimo `0,01` e rejeição de `0,00`.
+- `dotnet build` concluiu sem erros ou avisos, direcionando a saída para uma pasta temporária porque a aplicação aberta bloqueava os arquivos em `bin`.
+- Não foi realizado POST de teste ao SQL Server nesta alteração; o fluxo de persistência permanece sem verificação ponta a ponta nesta sessão. A coluna existente continua configurada como `decimal(18,2)` e nenhuma migration foi criada.
